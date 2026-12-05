@@ -57,6 +57,7 @@ import {
   WETH,
   tokenForAddress,
 } from "../src/features/fame-swap/tokens";
+import { requireLoopbackRpcUrl } from "../src/viem/baseRpcUrls";
 
 const ANVIL_LOCAL_HOST = "127.0.0.1";
 const DEFAULT_ANVIL_BIND_HOST = ANVIL_LOCAL_HOST;
@@ -820,6 +821,16 @@ async function main(): Promise<void> {
     throw new Error("FAME_SWAP_FORK_BLOCK must be a safe integer or latest.");
   }
 
+  const bindHost = anvilBindHost();
+  const publicHost = anvilPublicHost(bindHost);
+  logProgress(`allocating Anvil port on ${bindHost}`);
+  const port = await findOpenPort(bindHost);
+  const anvilUrl = `http://${ANVIL_LOCAL_HOST}:${port}`;
+  const publicAnvilUrl = `http://${hostForUrl(publicHost)}:${port}`;
+  if (envValue("FAME_SWAP_KEEP_FORK_ALIVE") === "1") {
+    requireLoopbackRpcUrl("FAME_SWAP_ANVIL_PUBLIC_HOST", publicAnvilUrl);
+  }
+
   const allowRpcProcessArg =
     envValue("FAME_SWAP_ALLOW_RPC_URL_PROCESS_ARG") === "1";
   logProgress(
@@ -831,12 +842,6 @@ async function main(): Promise<void> {
   if (proxy) {
     logProgress("loopback RPC proxy ready");
   }
-  const bindHost = anvilBindHost();
-  const publicHost = anvilPublicHost(bindHost);
-  logProgress(`allocating Anvil port on ${bindHost}`);
-  const port = await findOpenPort(bindHost);
-  const anvilUrl = `http://${ANVIL_LOCAL_HOST}:${port}`;
-  const publicAnvilUrl = `http://${hostForUrl(publicHost)}:${port}`;
   const forkBlockArgs =
     forkBlock === null ? [] : ["--fork-block-number", forkBlock.toString()];
   const forkTimeoutMs = envPositiveInteger(

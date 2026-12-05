@@ -2,7 +2,10 @@ import type { client as mainnetClient } from "@/viem/mainnet-client";
 import type { client as polygonClient } from "@/viem/polygon-client";
 import type { client as sepoliaClient } from "@/viem/sepolia-client";
 import type { client as baseSepoliaClient } from "@/viem/base-sepolia-client";
-import { ContractFunctionExecutionError } from "viem";
+import {
+  ContractFunctionExecutionError,
+  ContractFunctionRevertedError,
+} from "viem";
 
 const ABI = [
   {
@@ -30,7 +33,11 @@ export async function fetchAllOwnersIterable({
   contractAddress: `0x${string}`;
   totalSupply?: bigint;
   zeroIndex?: boolean;
-  client: typeof mainnetClient | typeof polygonClient | typeof sepoliaClient | typeof baseSepoliaClient;
+  client:
+    | typeof mainnetClient
+    | typeof polygonClient
+    | typeof sepoliaClient
+    | typeof baseSepoliaClient;
 }) {
   totalSupply =
     totalSupply ??
@@ -53,8 +60,17 @@ export async function fetchAllOwnersIterable({
         });
         ownerTokenMap.set(tokenId, owner);
       } catch (error) {
-        if (error instanceof ContractFunctionExecutionError) {
-          // nothing
+        const revert =
+          error instanceof ContractFunctionExecutionError
+            ? error.cause
+            : undefined;
+        // Missing or burned tokens can revert. RPC failures must fail the scan
+        // so a partial owner list never becomes a cacheable success.
+        if (
+          revert instanceof ContractFunctionRevertedError &&
+          ((revert.raw && revert.raw !== "0x") ||
+            revert.reason?.startsWith("execution reverted"))
+        ) {
           return;
         }
         throw error;

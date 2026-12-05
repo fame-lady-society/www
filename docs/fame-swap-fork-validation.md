@@ -15,7 +15,7 @@ Verified pinned archive run on 2026-05-14:
 doppler run -- bun run fame-swap:fork-smoke
 ```
 
-That run used the default Doppler `fls` / `dev` secret context, with `NEXT_PUBLIC_BASE_RPC_URL_1` supplied by the local Doppler fallback file, `FAME_SWAP_FORK_BLOCK` unset, and `FAME_SWAP_ALLOW_RPC_URL_PROCESS_ARG` unset. The harness used the loopback RPC proxy, forked the manifest-pinned Base block `45884844`, deployed a local router, and passed the six default fork cases with quote context `fork:8453:45884855`.
+That run used the default Doppler `fls` / `dev` secret context, with the upstream Base RPC URL supplied by the local Doppler fallback file, `FAME_SWAP_FORK_BLOCK` unset, and `FAME_SWAP_ALLOW_RPC_URL_PROCESS_ARG` unset. The harness used the loopback RPC proxy, forked the manifest-pinned Base block `45884844`, deployed a local router, and passed the six default fork cases with quote context `fork:8453:45884855`.
 
 To keep the fork/router alive for browser testing:
 

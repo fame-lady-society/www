@@ -4,7 +4,7 @@ export function fameForkModeEnabled(): boolean {
   return process.env.NEXT_PUBLIC_FAME_FORK_MODE === "1";
 }
 
-function requireLoopbackRpcUrl(
+export function requireLoopbackRpcUrl(
   name: string,
   value: string | undefined,
 ): string {
@@ -27,9 +27,9 @@ function requireLoopbackRpcUrl(
       `${name} must be a loopback HTTP RPC URL in FAME fork mode.`,
     );
   }
-  if (url.username || url.password || url.search || url.hash) {
+  if (value !== url.origin && value !== `${url.origin}/`) {
     throw new Error(
-      `${name} must not include credentials, query parameters or fragments in FAME fork mode.`,
+      `${name} must not include credentials, a path, query parameters or fragments in FAME fork mode.`,
     );
   }
   return value;

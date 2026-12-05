@@ -34,6 +34,8 @@ describe("Base RPC boundary", () => {
     for (const url of [
       "https://paid.example/key",
       "http://secret@localhost:8545",
+      "http://localhost:8545/private-key",
+      "http://localhost:8545/private-key/..",
       "http://localhost:8545?key=secret",
       "http://localhost:8545#secret",
     ]) {
