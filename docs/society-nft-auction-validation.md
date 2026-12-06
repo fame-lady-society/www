@@ -29,7 +29,7 @@ this same local Base RPC.
 
 ## Local configuration
 
-Use Doppler for the app's normal environment and override only these public
+Use Doppler for the app's normal environment and override these local
 fork values in the shell. Do not commit them.
 
 ```bash
@@ -38,12 +38,14 @@ export AUCTION=0x6536A328419785212BD4DA43F4E5155af60dB7D2
 export SOCIETY_NFT=0xBB5ED04dD7B207592429eb8d599d103CCad646c4
 
 doppler run -- env \
-  NEXT_PUBLIC_BASE_RPC_URL_1="$RPC" \
+  NEXT_PUBLIC_FAME_FORK_MODE=1 \
+  NEXT_PUBLIC_FAME_FORK_RPC_URL="$RPC" \
+  BASE_RPC_URL="$RPC" \
   NEXT_PUBLIC_SOCIETY_NFT_AUCTION_ADDRESS="$AUCTION" \
   yarn dev --port 3002
 ```
 
-If Doppler is unavailable, supply the same two overrides plus only the public
+If Doppler is unavailable, supply the same overrides plus only the public
 environment values the app requires from your local environment. Never paste a
 private key or secret-bearing RPC URL into a committed file or a public
 `NEXT_PUBLIC_*` variable.

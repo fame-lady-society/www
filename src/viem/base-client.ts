@@ -8,7 +8,7 @@ import {
 } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { base } from "viem/chains";
-import { baseRpcUrls } from "./baseRpcUrls";
+import { baseRpcUrls, baseServerRpcUrl } from "./baseRpcUrls";
 
 const baseRpcTransportConfig = {
   batch: true,
@@ -28,12 +28,16 @@ const liveBaseRpcTransportConfig = {
   },
 } satisfies HttpTransportConfig;
 
-function createBaseRpcTransports() {
-  return baseRpcUrls().map((rpc) => http(rpc, baseRpcTransportConfig));
+const serverRpcUrl =
+  typeof window === "undefined" ? baseServerRpcUrl() : undefined;
+const urls = serverRpcUrl ? [serverRpcUrl] : baseRpcUrls();
+
+function createBaseRpcTransports(config: HttpTransportConfig) {
+  return fallback(urls.map((url) => http(url, config)));
 }
 
 export const client = createPublicClient({
-  transport: fallback(createBaseRpcTransports()),
+  transport: createBaseRpcTransports(baseRpcTransportConfig),
   chain: base,
   batch: {
     multicall: true,
@@ -41,9 +45,7 @@ export const client = createPublicClient({
 });
 
 export const liveClient = createPublicClient({
-  transport: fallback(
-    baseRpcUrls().map((rpc) => http(rpc, liveBaseRpcTransportConfig)),
-  ),
+  transport: createBaseRpcTransports(liveBaseRpcTransportConfig),
   chain: base,
   batch: {
     multicall: true,
@@ -51,7 +53,7 @@ export const liveClient = createPublicClient({
 });
 
 export const walletClient = createWalletClient({
-  transport: fallback(createBaseRpcTransports()),
+  transport: createBaseRpcTransports(baseRpcTransportConfig),
   chain: base,
 });
 

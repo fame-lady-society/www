@@ -57,6 +57,7 @@ import {
   WETH,
   tokenForAddress,
 } from "../src/features/fame-swap/tokens";
+import { requireLoopbackRpcUrl } from "../src/viem/baseRpcUrls";
 
 const ANVIL_LOCAL_HOST = "127.0.0.1";
 const DEFAULT_ANVIL_BIND_HOST = ANVIL_LOCAL_HOST;
@@ -636,7 +637,9 @@ async function keepForkAliveIfRequested(
 
   console.log("");
   console.log("FAME swap fork remains running. Use this web env:");
-  console.log(`NEXT_PUBLIC_BASE_RPC_URL_1=${anvilUrl}`);
+  console.log("NEXT_PUBLIC_FAME_FORK_MODE=1");
+  console.log(`NEXT_PUBLIC_FAME_FORK_RPC_URL=${anvilUrl}`);
+  console.log(`BASE_RPC_URL=${anvilUrl}`);
   console.log(`NEXT_PUBLIC_FAME_ROUTER_ADDRESS=${routerAddress}`);
   console.log(`NEXT_PUBLIC_FAME_SWAP_SLIPPAGE_BPS=${slippageBps.toString()}`);
   console.log("Press Ctrl-C to stop the fork.");
@@ -793,11 +796,10 @@ async function deployLocalRouter(
 
 async function main(): Promise<void> {
   logProgress("starting");
-  const rpcUrl =
-    envValue("BASE_RPC_URL") ?? envValue("NEXT_PUBLIC_BASE_RPC_URL_1");
+  const rpcUrl = envValue("BASE_RPC_URL");
   if (!rpcUrl) {
     throw new Error(
-      "Set BASE_RPC_URL or NEXT_PUBLIC_BASE_RPC_URL_1 to a Base RPC URL before running the fork smoke test.",
+      "Set BASE_RPC_URL to a Base RPC URL before running the fork smoke test.",
     );
   }
 
@@ -819,6 +821,16 @@ async function main(): Promise<void> {
     throw new Error("FAME_SWAP_FORK_BLOCK must be a safe integer or latest.");
   }
 
+  const bindHost = anvilBindHost();
+  const publicHost = anvilPublicHost(bindHost);
+  logProgress(`allocating Anvil port on ${bindHost}`);
+  const port = await findOpenPort(bindHost);
+  const anvilUrl = `http://${ANVIL_LOCAL_HOST}:${port}`;
+  const publicAnvilUrl = `http://${hostForUrl(publicHost)}:${port}`;
+  if (envValue("FAME_SWAP_KEEP_FORK_ALIVE") === "1") {
+    requireLoopbackRpcUrl("FAME_SWAP_ANVIL_PUBLIC_HOST", publicAnvilUrl);
+  }
+
   const allowRpcProcessArg =
     envValue("FAME_SWAP_ALLOW_RPC_URL_PROCESS_ARG") === "1";
   logProgress(
@@ -830,12 +842,6 @@ async function main(): Promise<void> {
   if (proxy) {
     logProgress("loopback RPC proxy ready");
   }
-  const bindHost = anvilBindHost();
-  const publicHost = anvilPublicHost(bindHost);
-  logProgress(`allocating Anvil port on ${bindHost}`);
-  const port = await findOpenPort(bindHost);
-  const anvilUrl = `http://${ANVIL_LOCAL_HOST}:${port}`;
-  const publicAnvilUrl = `http://${hostForUrl(publicHost)}:${port}`;
   const forkBlockArgs =
     forkBlock === null ? [] : ["--fork-block-number", forkBlock.toString()];
   const forkTimeoutMs = envPositiveInteger(
