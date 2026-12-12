@@ -555,7 +555,7 @@ describe("/api/fame/swap/quote", () => {
   it("bypasses the indexed quote API in explicit local fork mode", async () => {
     const snapshot = createSnapshotQuoteAdapter();
     const previousForkMode = process.env.NEXT_PUBLIC_FAME_FORK_MODE;
-    const previousServerRpc = process.env.BASE_RPC_URL;
+    const previousServerRpc = process.env.BASE_RPC;
     const previousBrowserRpc = process.env.NEXT_PUBLIC_FAME_FORK_RPC_URL;
     const previousPoolApiUrl = process.env.FAME_POOL_API_URL;
     const previousServiceToken = process.env.FAME_POOL_STATE_SERVICE_TOKEN;
@@ -563,7 +563,7 @@ describe("/api/fame/swap/quote", () => {
     let fetchCalls = 0;
 
     process.env.NEXT_PUBLIC_FAME_FORK_MODE = "1";
-    process.env.BASE_RPC_URL = "http://127.0.0.1:8545";
+    process.env.BASE_RPC = "http://127.0.0.1:8545";
     process.env.NEXT_PUBLIC_FAME_FORK_RPC_URL = "http://127.0.0.1:8545";
     process.env.FAME_POOL_API_URL = "https://society.example";
     process.env.FAME_POOL_STATE_SERVICE_TOKEN = "unit-token";
@@ -627,8 +627,8 @@ describe("/api/fame/swap/quote", () => {
       if (previousForkMode === undefined)
         delete process.env.NEXT_PUBLIC_FAME_FORK_MODE;
       else process.env.NEXT_PUBLIC_FAME_FORK_MODE = previousForkMode;
-      if (previousServerRpc === undefined) delete process.env.BASE_RPC_URL;
-      else process.env.BASE_RPC_URL = previousServerRpc;
+      if (previousServerRpc === undefined) delete process.env.BASE_RPC;
+      else process.env.BASE_RPC = previousServerRpc;
       if (previousBrowserRpc === undefined)
         delete process.env.NEXT_PUBLIC_FAME_FORK_RPC_URL;
       else process.env.NEXT_PUBLIC_FAME_FORK_RPC_URL = previousBrowserRpc;
@@ -1874,9 +1874,9 @@ describe("/api/fame/swap/quote", () => {
 
   it("does not fall back to deterministic caps when live liquidity quotes are unavailable", async () => {
     const previousRpc = process.env.NEXT_PUBLIC_FAME_FORK_RPC_URL;
-    const previousServerRpc = process.env.BASE_RPC_URL;
+    const previousServerRpc = process.env.BASE_RPC;
     delete process.env.NEXT_PUBLIC_FAME_FORK_RPC_URL;
-    delete process.env.BASE_RPC_URL;
+    delete process.env.BASE_RPC;
     try {
       const response = await POST(
         request({
@@ -1904,9 +1904,9 @@ describe("/api/fame/swap/quote", () => {
         process.env.NEXT_PUBLIC_FAME_FORK_RPC_URL = previousRpc;
       }
       if (previousServerRpc === undefined) {
-        delete process.env.BASE_RPC_URL;
+        delete process.env.BASE_RPC;
       } else {
-        process.env.BASE_RPC_URL = previousServerRpc;
+        process.env.BASE_RPC = previousServerRpc;
       }
     }
   });

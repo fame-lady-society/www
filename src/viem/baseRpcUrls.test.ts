@@ -3,7 +3,7 @@ import { afterEach, describe, it } from "node:test";
 import { baseRpcUrls, baseServerRpcUrl } from "./baseRpcUrls";
 
 const names = [
-  "BASE_RPC_URL",
+  "BASE_RPC",
   "NEXT_PUBLIC_FAME_FORK_RPC_URL",
   "NEXT_PUBLIC_FAME_FORK_MODE",
 ] as const;
@@ -20,13 +20,13 @@ afterEach(() => {
 describe("Base RPC boundary", () => {
   it("keeps paid server endpoints out of browser configuration", () => {
     delete process.env.NEXT_PUBLIC_FAME_FORK_MODE;
-    process.env.BASE_RPC_URL = "https://paid.example/private-key";
+    process.env.BASE_RPC = "https://paid.example/private-key";
     assert.deepEqual(baseRpcUrls(), ["https://mainnet.base.org"]);
     assert.equal(baseServerRpcUrl(), "https://paid.example/private-key");
   });
   it("keeps the live server quote endpoint explicitly configured", () => {
     delete process.env.NEXT_PUBLIC_FAME_FORK_MODE;
-    delete process.env.BASE_RPC_URL;
+    delete process.env.BASE_RPC;
     assert.equal(baseServerRpcUrl(), undefined);
   });
   it("allows only a credential-free loopback URL in the explicit fork harness", () => {
@@ -48,11 +48,11 @@ describe("Base RPC boundary", () => {
   it("requires matching server and browser fork endpoints", () => {
     process.env.NEXT_PUBLIC_FAME_FORK_MODE = "1";
     process.env.NEXT_PUBLIC_FAME_FORK_RPC_URL = "http://localhost:8545";
-    delete process.env.BASE_RPC_URL;
-    assert.throws(() => baseServerRpcUrl(), /BASE_RPC_URL/u);
-    process.env.BASE_RPC_URL = "http://localhost:9545";
+    delete process.env.BASE_RPC;
+    assert.throws(() => baseServerRpcUrl(), /BASE_RPC/u);
+    process.env.BASE_RPC = "http://localhost:9545";
     assert.throws(() => baseServerRpcUrl(), /must match/u);
-    process.env.BASE_RPC_URL = "http://localhost:8545";
+    process.env.BASE_RPC = "http://localhost:8545";
     assert.equal(baseServerRpcUrl(), "http://localhost:8545");
   });
 });

@@ -5,7 +5,7 @@ The checked-in FAME swap route uses pinned route templates, arbitrary user amoun
 ## Command
 
 ```bash
-BASE_RPC_URL=<base-rpc-url> \
+BASE_RPC=<base-rpc-url> \
 bun run fame-swap:fork-smoke
 ```
 
@@ -20,13 +20,13 @@ That run used the default Doppler `fls` / `dev` secret context, with the upstrea
 To keep the fork/router alive for browser testing:
 
 ```bash
-BASE_RPC_URL=<base-rpc-url> \
+BASE_RPC=<base-rpc-url> \
 FAME_SWAP_FORK_BLOCK=latest \
 FAME_SWAP_KEEP_FORK_ALIVE=1 \
 bun run fame-swap:fork-smoke
 ```
 
-The keep-alive mode prints `NEXT_PUBLIC_FAME_FORK_MODE=1`, matching `BASE_RPC_URL` and `NEXT_PUBLIC_FAME_FORK_RPC_URL`, `NEXT_PUBLIC_FAME_ROUTER_ADDRESS`, and `NEXT_PUBLIC_FAME_SWAP_SLIPPAGE_BPS`. Start `yarn dev` in another shell with those values so `/fame/swap` targets the local fork router.
+The keep-alive mode prints `NEXT_PUBLIC_FAME_FORK_MODE=1`, matching `BASE_RPC` and `NEXT_PUBLIC_FAME_FORK_RPC_URL`, `NEXT_PUBLIC_FAME_ROUTER_ADDRESS`, and `NEXT_PUBLIC_FAME_SWAP_SLIPPAGE_BPS`. Start `yarn dev` in another shell with those values so `/fame/swap` targets the local fork router.
 
 For a package command that only starts the fork and deploys the local router:
 
@@ -66,7 +66,7 @@ Use `doppler run -- bun run fame-swap:local-dev:wsl` for the same one-command lo
 
 It also clears `.next` before starting the dev server so Next does not reuse stale client bundles with old `NEXT_PUBLIC_*` values. Set `FAME_SWAP_KEEP_NEXT_CACHE=1` to keep the existing Next cache.
 
-When secrets are managed by Doppler, run the same command inside a minimal config that exposes only the Base RPC value needed for `BASE_RPC_URL`. The script does not forward the full Doppler environment to `anvil` or `forge`.
+When secrets are managed by Doppler, run the same command inside a minimal config that exposes only the Base RPC value needed for `BASE_RPC`. The script does not forward the full Doppler environment to `anvil` or `forge`.
 
 `NEXT_PUBLIC_FAME_ROUTER_ADDRESS` or `FAME_ROUTER_ADDRESS` is optional. When neither is set, the script deploys the sibling `../fame-contracts` `DeployFameRouter.s.sol` script into the local fork with the public anvil account, then validates and simulates against that local router.
 
@@ -111,7 +111,7 @@ Archive providers can be slower at the pinned block than at latest state. The ha
 FAME_SWAP_ANVIL_FORK_TIMEOUT_MS=180000 \
 FAME_SWAP_ANVIL_FORK_RETRIES=10 \
 FAME_SWAP_ANVIL_FORK_RETRY_BACKOFF_MS=1000 \
-BASE_RPC_URL=<base-archive-rpc-url> \
+BASE_RPC=<base-archive-rpc-url> \
 bun run fame-swap:fork-smoke
 ```
 

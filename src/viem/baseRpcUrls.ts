@@ -49,16 +49,12 @@ export function baseRpcUrls(): readonly string[] {
 }
 
 export function baseServerRpcUrl(): string | undefined {
-  if (!fameForkModeEnabled())
-    return process.env.BASE_RPC_URL?.trim() || undefined;
-  const server = requireLoopbackRpcUrl(
-    "BASE_RPC_URL",
-    process.env.BASE_RPC_URL,
-  );
+  if (!fameForkModeEnabled()) return process.env.BASE_RPC?.trim() || undefined;
+  const server = requireLoopbackRpcUrl("BASE_RPC", process.env.BASE_RPC);
   const browser = baseRpcUrls()[0];
   if (new URL(server).href !== new URL(browser).href) {
     throw new Error(
-      "BASE_RPC_URL and NEXT_PUBLIC_FAME_FORK_RPC_URL must match in FAME fork mode.",
+      "BASE_RPC and NEXT_PUBLIC_FAME_FORK_RPC_URL must match in FAME fork mode.",
     );
   }
   return server;

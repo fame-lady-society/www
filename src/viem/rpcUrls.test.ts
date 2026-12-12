@@ -11,12 +11,12 @@ import {
 import { rpcUrls } from "./rpcUrls";
 
 const entries = [
-  [mainnet, "MAINNET_RPC_URL"],
-  [base, "BASE_RPC_URL"],
-  [polygon, "POLYGON_RPC_URL"],
-  [sepolia, "SEPOLIA_RPC_URL"],
-  [baseSepolia, "BASE_SEPOLIA_RPC_URL"],
-  [polygonAmoy, "POLYGON_AMOY_RPC_URL"],
+  [mainnet, "MAINNET_RPC"],
+  [base, "BASE_RPC"],
+  [polygon, "POLYGON_RPC"],
+  [sepolia, "SEPOLIA_RPC"],
+  [baseSepolia, "BASE_SEPOLIA_RPC"],
+  [polygonAmoy, "POLYGON_AMOY_RPC"],
 ] as const;
 const original = Object.fromEntries(
   entries.map(([, name]) => [name, process.env[name]]),

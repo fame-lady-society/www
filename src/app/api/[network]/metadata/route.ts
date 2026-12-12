@@ -103,9 +103,9 @@ async function getBackendIrysUploader() {
     throw new Error("METADATA_PRIVATE_KEY not configured");
   }
 
-  const rpcUrl = process.env.BASE_RPC_URL;
+  const rpcUrl = process.env.BASE_RPC;
   if (!rpcUrl) {
-    throw new Error("BASE_RPC_URL not configured");
+    throw new Error("BASE_RPC not configured");
   }
 
   return buildNodeIrysUploader({

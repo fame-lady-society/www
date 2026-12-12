@@ -742,7 +742,7 @@ export async function runIndexedRouteLab(
     options.currentBlock ?? currentBlockForIndexedState(fallbackAdapter);
   if (currentBlock === null) {
     throw new Error(
-      "Indexed route lab requires currentBlock, FAME_POOL_STATE_CURRENT_BLOCK, or BASE_RPC_URL so freshness is checked against a live Base block.",
+      "Indexed route lab requires currentBlock, FAME_POOL_STATE_CURRENT_BLOCK, or BASE_RPC so freshness is checked against a live Base block.",
     );
   }
   const expectedSourceRegistryId = famePoolStateRegistrySourceId();
@@ -875,7 +875,7 @@ export async function runQuoteApiRouteLab(
   options: QuoteApiRouteLabOptions,
 ): Promise<FameRouteLabRow[]> {
   const config = getFameSwapConfig();
-  const rpcUrl = process.env.BASE_RPC_URL;
+  const rpcUrl = process.env.BASE_RPC;
   const client = rpcUrl
     ? createPublicClient({
         chain: base,
@@ -902,7 +902,7 @@ export async function runQuoteApiRouteLab(
     options.currentBlock ?? currentBlockForIndexedState(fallbackAdapter);
   if (currentBlock === null) {
     throw new Error(
-      "Quote-api route lab requires currentBlock, FAME_POOL_STATE_CURRENT_BLOCK, or BASE_RPC_URL so compact quote freshness is checked against a live Base block.",
+      "Quote-api route lab requires currentBlock, FAME_POOL_STATE_CURRENT_BLOCK, or BASE_RPC so compact quote freshness is checked against a live Base block.",
     );
   }
   const expectedSourceRegistryId =
@@ -1596,7 +1596,7 @@ export async function runLiveRouteLab(
 ): Promise<FameRouteLabRow[]> {
   assertRouteLabRequestedRouteArtifact(options.requestedRouteId);
   const config = getFameSwapConfig();
-  const rpcUrl = process.env.BASE_RPC_URL;
+  const rpcUrl = process.env.BASE_RPC;
   const client = rpcUrl
     ? createPublicClient({
         chain: base,
@@ -2196,7 +2196,7 @@ function optionalSafeIntegerEnv(name: string): number | undefined {
 async function routeLabIndexedFallbackAdapterFromEnv(): Promise<
   IndexedRouteLabOptions["fallbackAdapter"] | undefined
 > {
-  const rpcUrl = process.env.BASE_RPC_URL;
+  const rpcUrl = process.env.BASE_RPC;
   if (!rpcUrl) return undefined;
   const client = createPublicClient({
     chain: base,
@@ -2220,10 +2220,10 @@ async function routeLabIndexedCurrentBlockFromEnv(): Promise<number> {
   );
   if (explicitCurrentBlock !== undefined) return explicitCurrentBlock;
 
-  const rpcUrl = process.env.BASE_RPC_URL;
+  const rpcUrl = process.env.BASE_RPC;
   if (!rpcUrl) {
     throw new Error(
-      "Indexed route lab requires FAME_POOL_STATE_CURRENT_BLOCK or BASE_RPC_URL so freshness is checked against a live Base block.",
+      "Indexed route lab requires FAME_POOL_STATE_CURRENT_BLOCK or BASE_RPC so freshness is checked against a live Base block.",
     );
   }
 

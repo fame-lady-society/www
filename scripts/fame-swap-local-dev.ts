@@ -93,7 +93,7 @@ function localDevEnv(): NodeJS.ProcessEnv {
     ...process.env,
     NEXT_PUBLIC_FAME_FORK_MODE: "1",
     NEXT_PUBLIC_FAME_FORK_RPC_URL: forkRpcUrl,
-    BASE_RPC_URL: forkRpcUrl,
+    BASE_RPC: forkRpcUrl,
     NEXT_PUBLIC_FAME_ROUTER_ADDRESS: routerAddress,
     NEXT_PUBLIC_FAME_SWAP_SLIPPAGE_BPS: slippageBps,
   };
@@ -105,7 +105,7 @@ function writeNextEnvLocal(env: NodeJS.ProcessEnv): void {
   const names = [
     "NEXT_PUBLIC_FAME_FORK_MODE",
     "NEXT_PUBLIC_FAME_FORK_RPC_URL",
-    "BASE_RPC_URL",
+    "BASE_RPC",
     "NEXT_PUBLIC_FAME_ROUTER_ADDRESS",
     "NEXT_PUBLIC_FAME_SWAP_SLIPPAGE_BPS",
   ] as const;

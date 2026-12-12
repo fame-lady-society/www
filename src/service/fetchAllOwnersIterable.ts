@@ -1,13 +1,16 @@
-import type { client as mainnetClient } from "@/viem/mainnet-client";
-import type { client as polygonClient } from "@/viem/polygon-client";
-import type { client as sepoliaClient } from "@/viem/sepolia-client";
-import type { client as baseSepoliaClient } from "@/viem/base-sepolia-client";
 import {
+  type PublicClient,
   ContractFunctionExecutionError,
   ContractFunctionRevertedError,
 } from "viem";
 
 const ABI = [
+  { type: "error", name: "OwnerQueryForNonexistentToken", inputs: [] },
+  {
+    type: "error",
+    name: "ERC721NonexistentToken",
+    inputs: [{ type: "uint256", name: "tokenId" }],
+  },
   {
     type: "function",
     inputs: [],
@@ -33,49 +36,59 @@ export async function fetchAllOwnersIterable({
   contractAddress: `0x${string}`;
   totalSupply?: bigint;
   zeroIndex?: boolean;
-  client:
-    | typeof mainnetClient
-    | typeof polygonClient
-    | typeof sepoliaClient
-    | typeof baseSepoliaClient;
+  client: Pick<PublicClient, "getBlockNumber" | "readContract" | "multicall">;
 }) {
-  totalSupply =
+  const blockNumber = await client.getBlockNumber();
+  const count = Number(
     totalSupply ??
-    (await client.readContract({
-      abi: ABI,
-      address: contractAddress,
-      functionName: "totalSupply",
-    }));
+      (await client.readContract({
+        abi: ABI,
+        address: contractAddress,
+        functionName: "totalSupply",
+        blockNumber,
+      })),
+  );
 
-  const ownerTokenMap = new Map<bigint, `0x${string}`>();
-  await Promise.all(
-    Array.from({ length: Number(totalSupply) }).map(async (_, index) => {
-      const tokenId = BigInt(index + (zeroIndex ? 0 : 1));
-      try {
-        const owner = await client.readContract({
+  const owners = new Map<bigint, `0x${string}`>();
+  // One bounded Multicall3 request at a time, all at the same block.
+  const pageSize = 256;
+  for (let start = 0; start < count; start += pageSize) {
+    const contracts = Array.from(
+      { length: Math.min(pageSize, count - start) },
+      (_, i) =>
+        ({
           abi: ABI,
           address: contractAddress,
           functionName: "ownerOf",
-          args: [tokenId],
-        });
-        ownerTokenMap.set(tokenId, owner);
-      } catch (error) {
-        const revert =
-          error instanceof ContractFunctionExecutionError
-            ? error.cause
-            : undefined;
-        // Missing or burned tokens can revert. RPC failures must fail the scan
-        // so a partial owner list never becomes a cacheable success.
-        if (
-          revert instanceof ContractFunctionRevertedError &&
-          ((revert.raw && revert.raw !== "0x") ||
-            revert.reason?.startsWith("execution reverted"))
-        ) {
-          return;
-        }
-        throw error;
+          args: [BigInt(start + i + (zeroIndex ? 0 : 1))],
+        }) as const,
+    );
+    const results = await client.multicall({
+      contracts,
+      blockNumber,
+      batchSize: 0,
+    });
+    for (const [i, result] of results.entries()) {
+      if (result.status === "success") {
+        owners.set(contracts[i].args[0], result.result);
+        continue;
       }
-    }),
-  );
-  return ownerTokenMap;
+      const error = result.error;
+      const revert =
+        error instanceof ContractFunctionExecutionError
+          ? error.cause
+          : undefined;
+      if (
+        revert instanceof ContractFunctionRevertedError &&
+        (revert.reason === "NOT_MINTED" ||
+          revert.reason === "ERC721: invalid token ID" ||
+          revert.reason === "ERC721: owner query for nonexistent token" ||
+          revert.data?.errorName === "OwnerQueryForNonexistentToken" ||
+          revert.data?.errorName === "ERC721NonexistentToken")
+      )
+        continue;
+      throw error;
+    }
+  }
+  return owners;
 }

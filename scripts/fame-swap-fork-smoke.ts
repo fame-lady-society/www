@@ -639,7 +639,7 @@ async function keepForkAliveIfRequested(
   console.log("FAME swap fork remains running. Use this web env:");
   console.log("NEXT_PUBLIC_FAME_FORK_MODE=1");
   console.log(`NEXT_PUBLIC_FAME_FORK_RPC_URL=${anvilUrl}`);
-  console.log(`BASE_RPC_URL=${anvilUrl}`);
+  console.log(`BASE_RPC=${anvilUrl}`);
   console.log(`NEXT_PUBLIC_FAME_ROUTER_ADDRESS=${routerAddress}`);
   console.log(`NEXT_PUBLIC_FAME_SWAP_SLIPPAGE_BPS=${slippageBps.toString()}`);
   console.log("Press Ctrl-C to stop the fork.");
@@ -796,10 +796,10 @@ async function deployLocalRouter(
 
 async function main(): Promise<void> {
   logProgress("starting");
-  const rpcUrl = envValue("BASE_RPC_URL");
+  const rpcUrl = envValue("BASE_RPC");
   if (!rpcUrl) {
     throw new Error(
-      "Set BASE_RPC_URL to a Base RPC URL before running the fork smoke test.",
+      "Set BASE_RPC to a Base RPC URL before running the fork smoke test.",
     );
   }
 

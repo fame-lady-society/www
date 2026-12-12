@@ -11,11 +11,11 @@ import {
 
 describe("global wagmi configuration", () => {
   it("exposes all six supported networks with explicit transports", async () => {
-    const previous = process.env.BASE_RPC_URL;
-    process.env.BASE_RPC_URL = "https://paid.example/private-test-key";
+    const previous = process.env.BASE_RPC;
+    process.env.BASE_RPC = "https://paid.example/private-test-key";
     const { chains, transports } = await import("./wagmiConfig");
-    if (previous === undefined) delete process.env.BASE_RPC_URL;
-    else process.env.BASE_RPC_URL = previous;
+    if (previous === undefined) delete process.env.BASE_RPC;
+    else process.env.BASE_RPC = previous;
     for (const chain of chains) {
       const transport = transports[chain.id]({ chain });
       assert.deepEqual(
