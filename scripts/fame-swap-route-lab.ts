@@ -524,7 +524,10 @@ function candidateFilterForRouteLabTarget(
 ): ((candidate: FameRouteCandidate) => boolean) | undefined {
   if (!hasRouteLabTargetFilter(filter)) return undefined;
   return (candidate) => {
-    if (filter.routeId && !candidateMatchesRouteArtifact(candidate, filter.routeId)) {
+    if (
+      filter.routeId &&
+      !candidateMatchesRouteArtifact(candidate, filter.routeId)
+    ) {
       return false;
     }
     return candidateMatchesPoolTarget(candidate, filter);
@@ -739,7 +742,7 @@ export async function runIndexedRouteLab(
     options.currentBlock ?? currentBlockForIndexedState(fallbackAdapter);
   if (currentBlock === null) {
     throw new Error(
-      "Indexed route lab requires currentBlock, FAME_POOL_STATE_CURRENT_BLOCK, or BASE_RPC_URL so freshness is checked against a live Base block.",
+      "Indexed route lab requires currentBlock, FAME_POOL_STATE_CURRENT_BLOCK, or BASE_RPC so freshness is checked against a live Base block.",
     );
   }
   const expectedSourceRegistryId = famePoolStateRegistrySourceId();
@@ -872,8 +875,7 @@ export async function runQuoteApiRouteLab(
   options: QuoteApiRouteLabOptions,
 ): Promise<FameRouteLabRow[]> {
   const config = getFameSwapConfig();
-  const rpcUrl =
-    process.env.BASE_RPC_URL ?? process.env.NEXT_PUBLIC_BASE_RPC_URL_1;
+  const rpcUrl = process.env.BASE_RPC;
   const client = rpcUrl
     ? createPublicClient({
         chain: base,
@@ -900,7 +902,7 @@ export async function runQuoteApiRouteLab(
     options.currentBlock ?? currentBlockForIndexedState(fallbackAdapter);
   if (currentBlock === null) {
     throw new Error(
-      "Quote-api route lab requires currentBlock, FAME_POOL_STATE_CURRENT_BLOCK, or BASE_RPC_URL so compact quote freshness is checked against a live Base block.",
+      "Quote-api route lab requires currentBlock, FAME_POOL_STATE_CURRENT_BLOCK, or BASE_RPC so compact quote freshness is checked against a live Base block.",
     );
   }
   const expectedSourceRegistryId =
@@ -1594,8 +1596,7 @@ export async function runLiveRouteLab(
 ): Promise<FameRouteLabRow[]> {
   assertRouteLabRequestedRouteArtifact(options.requestedRouteId);
   const config = getFameSwapConfig();
-  const rpcUrl =
-    process.env.BASE_RPC_URL ?? process.env.NEXT_PUBLIC_BASE_RPC_URL_1;
+  const rpcUrl = process.env.BASE_RPC;
   const client = rpcUrl
     ? createPublicClient({
         chain: base,
@@ -1852,9 +1853,7 @@ function indexedPoolStateSummaryLine(
     .join(", ");
 }
 
-function quoteApiSummaryLine(
-  quoteApi: FameRouteLabRow["quoteApi"],
-): string {
+function quoteApiSummaryLine(quoteApi: FameRouteLabRow["quoteApi"]): string {
   if (!quoteApi) return "not used";
   const diagnostics = quoteApi.diagnostics;
   return [
@@ -2197,7 +2196,7 @@ function optionalSafeIntegerEnv(name: string): number | undefined {
 async function routeLabIndexedFallbackAdapterFromEnv(): Promise<
   IndexedRouteLabOptions["fallbackAdapter"] | undefined
 > {
-  const rpcUrl = process.env.BASE_RPC_URL;
+  const rpcUrl = process.env.BASE_RPC;
   if (!rpcUrl) return undefined;
   const client = createPublicClient({
     chain: base,
@@ -2221,10 +2220,10 @@ async function routeLabIndexedCurrentBlockFromEnv(): Promise<number> {
   );
   if (explicitCurrentBlock !== undefined) return explicitCurrentBlock;
 
-  const rpcUrl = process.env.BASE_RPC_URL;
+  const rpcUrl = process.env.BASE_RPC;
   if (!rpcUrl) {
     throw new Error(
-      "Indexed route lab requires FAME_POOL_STATE_CURRENT_BLOCK or BASE_RPC_URL so freshness is checked against a live Base block.",
+      "Indexed route lab requires FAME_POOL_STATE_CURRENT_BLOCK or BASE_RPC so freshness is checked against a live Base block.",
     );
   }
 
@@ -2272,22 +2271,22 @@ if (shouldRunCli()) {
             targetFilter,
           })
         : args.includes("--indexed")
-        ? await runIndexedRouteLab(corpus, {
-            poolStateClient: routeLabIndexedPoolStateClientFromEnv(),
-            fallbackAdapter: await routeLabIndexedFallbackAdapterFromEnv(),
-            currentBlock: await routeLabIndexedCurrentBlockFromEnv(),
-            maxFreshnessBlocks: optionalSafeIntegerEnv(
-              "FAME_POOL_STATE_MAX_FRESHNESS_BLOCKS",
-            ),
-            requestedRouteId,
-            targetFilter,
-          })
-        : args.includes("--deterministic")
-          ? await runRouteLab(corpus, { requestedRouteId, targetFilter })
-          : await runSnapshotRouteLab(corpus, {
+          ? await runIndexedRouteLab(corpus, {
+              poolStateClient: routeLabIndexedPoolStateClientFromEnv(),
+              fallbackAdapter: await routeLabIndexedFallbackAdapterFromEnv(),
+              currentBlock: await routeLabIndexedCurrentBlockFromEnv(),
+              maxFreshnessBlocks: optionalSafeIntegerEnv(
+                "FAME_POOL_STATE_MAX_FRESHNESS_BLOCKS",
+              ),
               requestedRouteId,
               targetFilter,
-            });
+            })
+          : args.includes("--deterministic")
+            ? await runRouteLab(corpus, { requestedRouteId, targetFilter })
+            : await runSnapshotRouteLab(corpus, {
+                requestedRouteId,
+                targetFilter,
+              });
     if (args.includes("--markdown")) {
       console.log(formatRouteLabMarkdown(rows));
     } else {

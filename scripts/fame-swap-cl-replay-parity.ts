@@ -587,7 +587,7 @@ async function main(): Promise<void> {
     throw new Error("FAME CL replay parity CLI targets must resolve to one pool.");
   }
   const surface = paritySurfaceForCases(cases);
-  const rpcUrl = env("BASE_RPC_URL");
+  const rpcUrl = env("BASE_RPC");
   const publicClient = createPublicClient({
     chain: base,
     transport: http(rpcUrl, {

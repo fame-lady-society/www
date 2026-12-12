@@ -1,7 +1,7 @@
 import * as sentry from "@sentry/nextjs";
 import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/app/siwe/session-utils";
-import { fetchOwnedTokenIds } from "@/app/api/ownedTokenIds";
+import { fetchOwnedTokenIds } from "@/service/collectionOwners";
 
 export async function GET(request: NextRequest) {
   const session = getSession(request);
@@ -9,11 +9,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json([], { status: 401 });
   }
   try {
-    const ownedTokens = await fetchOwnedTokenIds(
-      request,
-      "ethereum",
-      session.address,
-    );
+    const ownedTokens = await fetchOwnedTokenIds("ethereum", session.address);
 
     return NextResponse.json(ownedTokens);
   } catch (error) {

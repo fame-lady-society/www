@@ -398,10 +398,10 @@ describe("FAME route lab", () => {
         return quoteApiResponseForRequest(request);
       },
     };
-    const previousBaseRpcUrl = process.env.BASE_RPC_URL;
-    const previousPublicBaseRpcUrl = process.env.NEXT_PUBLIC_BASE_RPC_URL_1;
-    delete process.env.BASE_RPC_URL;
-    delete process.env.NEXT_PUBLIC_BASE_RPC_URL_1;
+    const previousBaseRpcUrl = process.env.BASE_RPC;
+    const previousPublicBaseRpcUrl = process.env.NEXT_PUBLIC_FAME_FORK_RPC_URL;
+    delete process.env.BASE_RPC;
+    delete process.env.NEXT_PUBLIC_FAME_FORK_RPC_URL;
 
     try {
       const fixedRows = await runQuoteApiRouteLab(corpus, {
@@ -427,12 +427,12 @@ describe("FAME route lab", () => {
       );
       assert.equal(simulatedRows[0]?.simulation.status, "not_requested");
     } finally {
-      if (previousBaseRpcUrl === undefined) delete process.env.BASE_RPC_URL;
-      else process.env.BASE_RPC_URL = previousBaseRpcUrl;
+      if (previousBaseRpcUrl === undefined) delete process.env.BASE_RPC;
+      else process.env.BASE_RPC = previousBaseRpcUrl;
       if (previousPublicBaseRpcUrl === undefined) {
-        delete process.env.NEXT_PUBLIC_BASE_RPC_URL_1;
+        delete process.env.NEXT_PUBLIC_FAME_FORK_RPC_URL;
       } else {
-        process.env.NEXT_PUBLIC_BASE_RPC_URL_1 = previousPublicBaseRpcUrl;
+        process.env.NEXT_PUBLIC_FAME_FORK_RPC_URL = previousPublicBaseRpcUrl;
       }
     }
   });
@@ -897,7 +897,7 @@ describe("FAME route lab", () => {
           },
         },
       }),
-      /currentBlock|FAME_POOL_STATE_CURRENT_BLOCK|BASE_RPC_URL/,
+      /currentBlock|FAME_POOL_STATE_CURRENT_BLOCK|BASE_RPC/,
     );
   });
 

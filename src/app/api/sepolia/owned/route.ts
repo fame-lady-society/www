@@ -1,7 +1,7 @@
 import * as sentry from "@sentry/nextjs";
 import { NextRequest, NextResponse } from "next/server";
 
-import { fetchOwnedTokenIds } from "@/app/api/ownedTokenIds";
+import { fetchOwnedTokenIds } from "@/service/collectionOwners";
 import { getSession } from "@/app/siwe/session-utils";
 
 export async function GET(request: NextRequest) {
@@ -11,11 +11,7 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const ownedTokens = await fetchOwnedTokenIds(
-      request,
-      "sepolia",
-      session.address,
-    );
+    const ownedTokens = await fetchOwnedTokenIds("sepolia", session.address);
 
     return NextResponse.json(ownedTokens);
   } catch (error) {
