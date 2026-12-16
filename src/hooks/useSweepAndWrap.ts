@@ -43,7 +43,7 @@ export function useSweepAndWrap() {
       }
       try {
         setStatus("building");
-        const payload = await prepareSweepPayload(receiver, selectedListings);
+        const payload = await prepareSweepPayload(selectedListings);
         const wrapCostEach = BigInt(wrapCostData ?? 0n);
         const totalWrapCost = wrapCostEach * BigInt(payload.tokenIds.length);
         const totalPrice = payload.totalPrice;

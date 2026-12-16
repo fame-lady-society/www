@@ -6,15 +6,14 @@ import { mainnet } from "viem/chains";
 
 export async function GET(request: NextRequest) {
   try {
-    // get order_hash,token_id and address from query params
     const { searchParams } = new URL(request.url);
     const protocolAddress = searchParams.get("protocol_address");
     const orderHash = searchParams.get("order_hash");
     const tokenId = searchParams.get("token_id");
-    const address = searchParams.get("address");
+    const address = saveLadyAddress[mainnet.id];
 
     // validate params
-    if (!orderHash || !tokenId || !address || !protocolAddress) {
+    if (!orderHash || !tokenId || !protocolAddress) {
       return NextResponse.json(
         { error: "Missing required query parameters" },
         { status: 400 },
@@ -37,14 +36,13 @@ export async function GET(request: NextRequest) {
         protocol_address: protocolAddress,
         chain: "ethereum",
       },
-      fulfiller: {
-        address,
-      },
+      // SaveLady calls Seaport and receives the NFT before wrapping it.
+      fulfiller: { address },
       consideration: {
         asset_contract_address: fameLadySquadAddress[mainnet.id],
         token_id: tokenId,
       },
-      recipient: saveLadyAddress[mainnet.id],
+      recipient: address,
     };
 
     const res = await fetch(url, {
@@ -53,7 +51,7 @@ export async function GET(request: NextRequest) {
         "content-type": "application/json",
         "x-api-key": key,
       },
-      next: { revalidate: 10 }, // cache for 10 seconds
+      cache: "no-store",
       body: JSON.stringify(fulfillmentDataRequestBody),
       method: "POST",
     });
