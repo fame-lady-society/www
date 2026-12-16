@@ -4,8 +4,6 @@ import type { FulfillmentDataResponse } from "opensea-js";
 import { fameLadySquadAddress, saveLadyAddress } from "@/wagmi";
 import { mainnet } from "viem/chains";
 
-const OPENSEA_API_KEY = process.env.OPENSEA_API_KEY;
-
 export async function GET(request: NextRequest) {
   try {
     // get order_hash,token_id and address from query params
@@ -20,6 +18,15 @@ export async function GET(request: NextRequest) {
       return NextResponse.json(
         { error: "Missing required query parameters" },
         { status: 400 },
+      );
+    }
+
+    const key = process.env.OPENSEA_API_KEY;
+    if (!key) {
+      console.error("OPENSEA_API_KEY is missing for fulfillment");
+      return NextResponse.json(
+        { error: "OpenSea access is not configured on this server." },
+        { status: 503 },
       );
     }
 
@@ -44,18 +51,22 @@ export async function GET(request: NextRequest) {
       headers: {
         accept: "application/json",
         "content-type": "application/json",
-        ...(OPENSEA_API_KEY ? { "x-api-key": OPENSEA_API_KEY } : {}),
+        "x-api-key": key,
       },
       next: { revalidate: 10 }, // cache for 10 seconds
       body: JSON.stringify(fulfillmentDataRequestBody),
       method: "POST",
     });
     if (!res.ok) {
-      // propagate original status & message
       const errorText = await res.text();
       console.error(`Opensea API error: ${res.status} - ${errorText}`);
       return NextResponse.json(
-        { error: `Opensea API error ${res.status}`, details: errorText },
+        {
+          error:
+            res.status === 401
+              ? "OpenSea rejected the server’s API key. No transaction was submitted."
+              : `OpenSea fulfillment failed (HTTP ${res.status}).`,
+        },
         { status: res.status },
       );
     }

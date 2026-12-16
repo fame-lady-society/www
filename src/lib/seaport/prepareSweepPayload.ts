@@ -16,6 +16,18 @@ async function fetchFulfillmentData(receiver: Address, listing: Listing) {
     protocol_address: listing.protocol_address,
   });
   const response = await fetch(`/api/society-fulfillment?` + qp.toString());
+  if (!response.ok) {
+    const body = response.headers
+      .get("content-type")
+      ?.includes("application/json")
+      ? await response.json()
+      : null;
+    throw new Error(
+      typeof body?.error === "string"
+        ? body.error
+        : `OpenSea fulfillment failed (HTTP ${response.status}).`,
+    );
+  }
   const data = await response.json();
   return data as FulfillmentDataResponse;
 }
