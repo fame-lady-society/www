@@ -5,11 +5,10 @@ import {
   buildAdvancedOrder,
   extractEthAmount,
 } from "./buildAdvancedOrders";
-import { Address, isHex } from "viem";
+import { isHex } from "viem";
 
-async function fetchFulfillmentData(receiver: Address, listing: Listing) {
+async function fetchFulfillmentData(listing: Listing) {
   const qp = new URLSearchParams({
-    address: receiver,
     token_id:
       listing.protocol_data.parameters.offer[0].identifierOrCriteria.toString(),
     order_hash: listing.order_hash,
@@ -32,10 +31,7 @@ async function fetchFulfillmentData(receiver: Address, listing: Listing) {
   return data as FulfillmentDataResponse;
 }
 
-export async function prepareSweepPayload(
-  receiver: Address,
-  listings: Listing[],
-) {
+export async function prepareSweepPayload(listings: Listing[]) {
   if (!listings || listings.length === 0) {
     throw new Error("No listings provided");
   }
@@ -62,22 +58,32 @@ export async function prepareSweepPayload(
     }
   }
 
-  const fulfillmentDataPromises = listings.map((l) =>
-    fetchFulfillmentData(receiver, l),
+  const fulfillmentDatas = await Promise.all(
+    listings.map(fetchFulfillmentData),
   );
-  const fulfillmentDatas = await Promise.all(fulfillmentDataPromises);
 
   const advancedOrders: AdvancedOrder[] = advancedOrdersNoSig.map((ao, i) => {
     const fd = fulfillmentDatas[i];
     if (!fd || !fd.fulfillment_data) {
       throw new Error("Missing fulfillment data from OpenSea");
     }
-    const signature = fd.fulfillment_data.orders[0].signature;
+    const signature = fd.fulfillment_data.orders?.[0]?.signature;
     if (!isHex(signature)) {
       throw new Error("Invalid signature from OpenSea");
     }
+    const input = fd.fulfillment_data.transaction?.input_data;
+    const extraData =
+      input && "advancedOrder" in input ? input.advancedOrder?.extraData : "0x";
+    const restricted =
+      ao.parameters.orderType === 2 || ao.parameters.orderType === 3;
+    if (!isHex(extraData) || (restricted && extraData === "0x")) {
+      throw new Error(
+        "Missing OpenSea zone authorization. Refresh the listings and try again.",
+      );
+    }
     return {
       ...ao,
+      extraData,
       signature,
     };
   });

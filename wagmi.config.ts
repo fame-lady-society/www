@@ -117,7 +117,7 @@ export default defineConfig({
         {
           name: "SaveLady",
           address: {
-            [mainnet.id]: "0x90a255715Eb31C13b42325eB9c997E2bAdbcC3BC",
+            [mainnet.id]: "0xf16ef5C8f8BAcb7E682356D2eb80374E493BbFb4",
           },
         },
       ],
