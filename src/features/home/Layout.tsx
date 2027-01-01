@@ -318,7 +318,7 @@ export const Layout: FC = () => {
                 </Button>
                 <Button
                   component={WrappedLink}
-                  href="/wrap"
+                  href="/lore"
                   variant="outlined"
                   size="large"
                   sx={{
@@ -336,24 +336,7 @@ export const Layout: FC = () => {
                     },
                   }}
                 >
-                  Wrap Your NFT
-                </Button>
-                <Button
-                  component={WrappedLink}
-                  href="/lore"
-                  variant="text"
-                  size="large"
-                  sx={{
-                    px: 3,
-                    py: 1.5,
-                    fontWeight: 600,
-                    color: "text.secondary",
-                    "&:hover": {
-                      color: "primary.main",
-                    },
-                  }}
-                >
-                  Read Our Story →
+                  Read Our Story
                 </Button>
               </Box>
             </AnimatedFadeIn>
@@ -492,7 +475,7 @@ export const Layout: FC = () => {
             <FeatureCard
               icon="💎"
               title="True Ownership"
-              description="Wrap your original NFT for gas-efficient transfers, or collect $FAME tokens—1 million $FAME automatically mints a Society Lady to your wallet."
+              description="The Fame Lady Society wrap is now closed. Collect $FAME tokens on Base—1 million $FAME automatically mints a Society Lady to your wallet."
               delay={200}
             />
           </Grid2>
@@ -637,7 +620,7 @@ export const Layout: FC = () => {
                   display: "block",
                 }}
               >
-                MODERNIZED SMART CONTRACT
+                WRAP CLOSED
               </Typography>
               <Typography
                 variant="h2"
@@ -648,23 +631,24 @@ export const Layout: FC = () => {
                   letterSpacing: "-0.02em",
                 }}
               >
-                Wrap Your <GradientText>Fame Lady</GradientText>
+                The Wrap Is <GradientText>Closed</GradientText>
               </Typography>
               <Typography
                 variant="body1"
                 color="text.secondary"
                 sx={{ mb: 3, lineHeight: 1.8, fontSize: "1.1rem" }}
               >
-                Own an original Fame Lady Squad NFT? Wrap it to receive a Fame
-                Lady Society NFT with the same artwork. Your original is held
-                safely in the contract—unwrap anytime.
+                Wrapping Fame Lady Squad NFTs into Fame Lady Society NFTs has
+                ended. The wrap fee is set to 69 ETH to effectively close the
+                wrap, and we have removed the wrap, Save a Lady, and unwrap
+                frontends from this site.
               </Typography>
               <Box component="div" sx={{ mb: 4 }}>
                 {[
-                  "Gas-efficient transfers on modern ERC721 contract",
-                  "Royalties directed to the community treasury",
-                  "Same beautiful artwork, enhanced functionality",
-                  "Fully reversible—unwrap to reclaim your original",
+                  "Wrap fee set to 69 ETH to close new wraps",
+                  "No wrap, Save a Lady, or unwrap frontend is provided",
+                  "We are focused solely on Fame Lady Society",
+                  "The full history of the Squad and wrap remains in our Lore",
                 ].map((item, index) => (
                   <Box
                     key={index}
@@ -688,7 +672,7 @@ export const Layout: FC = () => {
                         fontSize: "0.8rem",
                       }}
                     >
-                      ✓
+                      •
                     </Box>
                     <Typography color="text.secondary">{item}</Typography>
                   </Box>
@@ -696,7 +680,7 @@ export const Layout: FC = () => {
               </Box>
               <Button
                 component={WrappedLink}
-                href="/wrap"
+                href="/lore"
                 variant="outlined"
                 size="large"
                 endIcon={<ArrowForwardIcon />}
@@ -710,7 +694,7 @@ export const Layout: FC = () => {
                   },
                 }}
               >
-                Start Wrapping
+                Read Our History
               </Button>
             </AnimatedFadeIn>
           </Grid2>
@@ -726,7 +710,7 @@ export const Layout: FC = () => {
               >
                 <NextImage
                   src="/images/reveal/fls_wrap.png"
-                  alt="Wrap your Fame Lady"
+                  alt="Fame Lady Society wrap history"
                   width={440}
                   height={800}
                   style={{

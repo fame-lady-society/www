@@ -16,7 +16,7 @@ export const Admin: NextPage<{}> = () => {
           <>
             <MenuList dense disablePadding>
               <LinksMenuItems />
-              <SiteMenu isWrap />
+              <SiteMenu />
             </MenuList>
           </>
         }

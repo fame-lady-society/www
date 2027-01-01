@@ -21,6 +21,7 @@ describe("FAME site menu", () => {
     assert.match(menuItem(html, "/fameus"), /FAMEus Recovery/);
     assert.doesNotMatch(html, /FAMEus DAO/);
     assert.doesNotMatch(html, /tally\.xyz/i);
+    assert.doesNotMatch(html, /href="\/wrap"/);
   });
 
   it("disables only the active FAME destination", () => {

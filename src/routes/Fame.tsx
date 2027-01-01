@@ -35,7 +35,6 @@ import {
   OG_AGE_BOOST,
   OG_RANK_BOOST,
 } from "@/features/claim-to-fame/hooks/constants";
-import { SingleTokenChecker } from "@/features/claim-to-fame/components/SingleTokenChecker";
 
 const AnimatedBox = animated(Box);
 
@@ -584,14 +583,6 @@ const Content: FC = () => {
             <Typography variant="body1">OpenSea</Typography>
           </WrappedLink>
         </AnimatedBoxFallUp>
-      </Grid2>
-      <Grid2
-        xs={12}
-        sx={{
-          marginTop: 8,
-        }}
-      >
-        <SingleTokenChecker />
       </Grid2>
       <Grid2
         xs={12}

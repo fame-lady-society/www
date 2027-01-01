@@ -20,7 +20,6 @@ export const SiteMenu: FC<{
   isFaq?: boolean;
   isCustomize?: boolean;
   isHome?: boolean;
-  isWrap?: boolean;
   isDao?: boolean;
   isLore?: boolean;
   isFameSwap?: boolean;
@@ -30,7 +29,6 @@ export const SiteMenu: FC<{
   isHome = false,
   isCustomize = false,
   isFaq = false,
-  isWrap = false,
   isDao = false,
   isLore = false,
   isFameSwap = false,
@@ -46,18 +44,6 @@ export const SiteMenu: FC<{
           primary={
             <Typography textAlign="right" color="text.primary">
               Lore
-            </Typography>
-          }
-        />
-      </MenuItem>
-      <MenuItem component={WrappedLink} href="/wrap" disabled={isWrap}>
-        <ListItemIcon>
-          <ExchangeIcon />
-        </ListItemIcon>
-        <ListItemText
-          primary={
-            <Typography textAlign="right" color="text.primary">
-              Wrap
             </Typography>
           }
         />
