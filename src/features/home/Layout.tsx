@@ -620,7 +620,7 @@ export const Layout: FC = () => {
                   display: "block",
                 }}
               >
-                WRAP CLOSED
+                WRAP CLOSED · JANUARY 1, 2027
               </Typography>
               <Typography
                 variant="h2"

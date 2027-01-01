@@ -290,7 +290,7 @@ export const LoreContent: FC = () => {
           </Typography>
         </TimelineItem>
 
-        <TimelineItem date="Wrap Closure" title="The Wrap Closes" highlight>
+        <TimelineItem date="January 1, 2027" title="The Wrap Closes" highlight>
           <Typography mb={2}>
             After years of supporting the transition from Fame Lady Squad to
             Fame Lady Society, the project officially ended support for the

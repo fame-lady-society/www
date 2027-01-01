@@ -88,5 +88,8 @@ describe("active FAME and FAMEus copy policy", () => {
     assert.match(source("src/features/home/Layout.tsx"), /69 ETH/);
     assert.match(source("src/features/faq/index.tsx"), /69 ETH/);
     assert.match(source("src/features/lore/LoreContent.tsx"), /69 ETH/);
+    assert.match(source("src/features/home/Layout.tsx"), /January 1, 2027/i);
+    assert.match(source("src/features/faq/index.tsx"), /January 1,\s+2027/i);
+    assert.match(source("src/features/lore/LoreContent.tsx"), /January 1, 2027/);
   });
 });

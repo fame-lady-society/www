@@ -338,11 +338,11 @@ export const FAQ: FC = () => {
             answer={
               <>
                 <Typography color="text.secondary" lineHeight={1.8} mb={2}>
-                  <strong>No. Wrapping is closed.</strong> Fame Lady Society has
-                  ended support for wrapping Fame Lady Squad NFTs. The wrap fee
-                  is set to <strong>69 ETH</strong> to effectively close the
-                  wrap, and both the wrap page and the Save a Lady page have
-                  been removed from this site.
+                  <strong>No. Wrapping is closed.</strong> Fame Lady Society
+                  ended support for wrapping Fame Lady Squad NFTs on January 1,
+                  2027. The wrap fee is set to <strong>69 ETH</strong> to
+                  effectively close the wrap, and both the wrap page and the
+                  Save a Lady page have been removed from this site.
                 </Typography>
                 <Typography color="text.secondary" lineHeight={1.8}>
                   Going forward, this site is simply Fame Lady Society. We keep
