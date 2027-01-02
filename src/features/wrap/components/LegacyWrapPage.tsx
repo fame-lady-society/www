@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import {
+  WRAP_ARCHIVE_STATS,
+  WRAP_ARCHIVE_TIMELINE,
+  WRAP_CONTRACTS,
+  WRAP_SNAPSHOT_HIGHLIGHTS,
+} from "../wrapHistory";
 
 export const legacyWrapMetadata: Metadata = {
   title: "404 · Wrap Closed | Fame Lady Society",
@@ -32,123 +38,6 @@ export const legacyWrapMetadata: Metadata = {
     images: ["/images/reveal/fls_wrap.png"],
   },
 };
-
-const STATS = [
-  {
-    value: "~25%",
-    label: "Collection wrapped",
-    detail: "Over nearly 4 years",
-  },
-  {
-    value: "8,888",
-    label: "Original Squad NFTs",
-    detail: "Launched July 12, 2021",
-  },
-  {
-    value: "Jul 12–13, 2024",
-    label: "$FAME snapshot & airdrop",
-    detail: "23.5% pool for snapshot holders",
-  },
-  {
-    value: "69 ETH",
-    label: "Wrap fee set Jan 1, 2027",
-    detail: "Effectively ending new wraps",
-  },
-] as const;
-
-const TIMELINE = [
-  {
-    date: "July 12, 2021",
-    title: "Fame Lady Squad Launches",
-    body: "8,888 NFTs launched on Ethereum as the first all-female generative PFP collection.",
-    highlight: false,
-  },
-  {
-    date: "August 11, 2021",
-    title: "The Historic Community Takeover",
-    body: "After the original founders were exposed, control of the collection was handed to an elected community steward—making FLS one of the first community-taken-over NFT projects in Web3.",
-    highlight: true,
-  },
-  {
-    date: "Late 2022 – April 20, 2023",
-    title: "Fame Lady Society & The Wrap Go Live",
-    body: "When sole stewardship of the original contract became stalemated, the community (led by developer 0xflick) built a modern, multi-sig-stewarded wrapper contract so holders could reclaim control while keeping their exact artwork and token ID. Token #614 became the very first wrap on April 20, 2023 (Ethereum block 17,087,773).",
-    highlight: true,
-  },
-  {
-    date: "April 27, 2023",
-    title: "Public Launch Day Surge",
-    body: "500 Ladies were wrapped in a single day after the launch countdown ended at 17:20 UTC—the busiest day in the wrap's history.",
-    highlight: false,
-  },
-  {
-    date: "July 8, 2023",
-    title: "1,000th Wrap",
-    body: "Token #2464 marked the 1,000th Lady wrapped onto the community contract, less than three months after launch.",
-    highlight: false,
-  },
-  {
-    date: "November 30, 2023",
-    title: "Second-Busiest Wrap Day",
-    body: "Momentum surged again with 202 Ladies wrapped in a single day.",
-    highlight: false,
-  },
-  {
-    date: "January 1, 2024",
-    title: "1,500th Wrap",
-    body: "Token #483 kicked off 2024 by crossing 1,500 wrapped Ladies.",
-    highlight: false,
-  },
-  {
-    date: "July 12–13, 2024",
-    title: "$FAME Launches & Airdrop Snapshot",
-    body: "On the 3rd anniversary of the original launch, $FAME debuted on Base as a DN404 token (888M supply backing 888 Society NFTs). Eligibility for the $FAME airdrop was based on holding a wrapped Lady in the July 12, 2024 snapshot ahead of the July 13 distribution.",
-    highlight: true,
-  },
-  {
-    date: "January 1, 2027",
-    title: "The Wrap Closes",
-    body: "After supporting the transition for nearly four years, Fame Lady Society raised the wrap fee to 69 ETH and retired the wrap, Save a Lady, and unwrap frontends. This legacy page stays up so old links land on our history instead of a dead end.",
-    highlight: true,
-  },
-] as const;
-
-const SNAPSHOT_HIGHLIGHTS = [
-  {
-    eyebrow: "$FAME Airdrop",
-    title: "Rewarding early wrappers & rarity",
-    body: "The July 2024 airdrop set aside 23.5% of the 888,000,000 $FAME supply for FLS holders (plus 1.5% for sister collections Hunnys, Mermaids, and MetaVixens). Allocation weights boosted both rarer Ladies (OG Rank 3x) and earlier wraps (OG Age 2x).",
-  },
-  {
-    eyebrow: "Collector Snapshot",
-    title: "Grails joined early",
-    body: "In the July 12, 2024 pre-launch snapshot, 1,759 Ladies had been wrapped across 209 unique wallets—with only 2 unwrapped by that point. Even OG Rank #1 (Token #3703) and #2 (Token #8028), plus #4 (#2519), #5 (#2236), and #7 (#4534), were wrapped.",
-  },
-  {
-    eyebrow: "Wrap-Era Ecosystem",
-    title: "More than just a wrapper",
-    body: "Over the years the community shipped Save a Lady (one-click sweep and wrap), a Wrap & Donate community vault, and FLS Profiles—on-chain commit/reveal identity records gated by wrapped Society ownership.",
-  },
-] as const;
-
-const CONTRACTS = [
-  {
-    label: "Original Fame Lady Squad (Ethereum)",
-    address: "0xf3E6DbBE461C6fa492CeA7Cb1f5C5eA660EB1B47",
-  },
-  {
-    label: "Wrapped Fame Lady Society (Ethereum)",
-    address: "0x6cf4328f1ea83b5d592474f9fcdc714faafd1574",
-  },
-  {
-    label: "Wrap & Donate Vault (Ethereum)",
-    address: "0x582097Da47E57FD6DBBc5261560CC087631f4FcD",
-  },
-  {
-    label: "Save a Lady (Ethereum)",
-    address: "0xf16ef5C8f8BAcb7E682356D2eb80374E493BbFb4",
-  },
-] as const;
 
 export function LegacyWrapPage() {
   return (
@@ -281,7 +170,7 @@ export function LegacyWrapPage() {
           aria-label="Wrap era statistics"
           className="mt-16 grid grid-cols-2 gap-4 lg:grid-cols-4"
         >
-          {STATS.map((stat) => (
+          {WRAP_ARCHIVE_STATS.map((stat) => (
             <div
               key={stat.label}
               className="rounded-xl border border-slate-200/90 bg-white/90 p-5 shadow-sm shadow-slate-900/[0.03] dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none"
@@ -319,7 +208,7 @@ export function LegacyWrapPage() {
           </div>
 
           <ol className="mt-10 space-y-5 border-l-2 border-slate-200 pl-6 dark:border-white/15">
-            {TIMELINE.map((entry) => (
+            {WRAP_ARCHIVE_TIMELINE.map((entry) => (
               <li key={entry.date} className="relative">
                 <span
                   aria-hidden="true"
@@ -360,7 +249,7 @@ export function LegacyWrapPage() {
             Notable Moments &amp; Details
           </h2>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
-            {SNAPSHOT_HIGHLIGHTS.map((item) => (
+            {WRAP_SNAPSHOT_HIGHLIGHTS.map((item) => (
               <article
                 key={item.title}
                 className="rounded-xl border border-slate-200/90 bg-white p-6 shadow-sm shadow-slate-900/[0.03] dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none"
@@ -395,7 +284,7 @@ export function LegacyWrapPage() {
             Lady Society NFTs continue to live on the community contract.
           </p>
           <dl className="mt-5 grid gap-4 sm:grid-cols-2">
-            {CONTRACTS.map((contract) => (
+            {WRAP_CONTRACTS.map((contract) => (
               <div
                 key={contract.address}
                 className="rounded-lg border border-slate-200/80 bg-slate-50/70 px-4 py-3 dark:border-white/10 dark:bg-black/30"

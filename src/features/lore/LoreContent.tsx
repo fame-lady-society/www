@@ -15,6 +15,12 @@ import { useSpring, animated } from "react-spring";
 import { WrappedLink } from "@/components/WrappedLink";
 import { TwitterIcon } from "@/components/icons/twitter";
 import GitHubIcon from "@mui/icons-material/GitHub";
+import {
+  WRAP_ARCHIVE_STATS,
+  WRAP_CONTRACTS,
+  WRAP_MILESTONES,
+  WRAP_SNAPSHOT_HIGHLIGHTS,
+} from "@/features/wrap/wrapHistory";
 
 const AnimatedBox = animated(Box);
 
@@ -313,6 +319,204 @@ export const LoreContent: FC = () => {
             empowerment in Web3—done right this time, by the community itself.
           </Typography>
         </TimelineItem>
+      </Section>
+
+      <Divider sx={{ mb: 8 }} />
+
+      {/* Wrap Archive */}
+      <Section title="The Wrap Archive" id="wrap-archive">
+        <AnimatedFadeIn component="div">
+          <Typography
+            variant="body1"
+            color="text.secondary"
+            textAlign="center"
+            maxWidth="720px"
+            mx="auto"
+            mb={5}
+            lineHeight={1.8}
+          >
+            From the first wrap on April 20, 2023 through the January 1, 2027
+            closure, the community wrap carried roughly 25% of the original
+            collection onto a multi-sig-stewarded contract. Here is the wrap era
+            by the numbers.
+          </Typography>
+        </AnimatedFadeIn>
+
+        <Grid2 container spacing={3} mb={5}>
+          {WRAP_ARCHIVE_STATS.map((stat) => (
+            <Grid2 xs={6} md={3} key={stat.label}>
+              <AnimatedFadeIn component="div" sx={{ height: "100%" }}>
+                <Card
+                  variant="outlined"
+                  sx={{
+                    height: "100%",
+                    p: 1,
+                    textAlign: "center",
+                    borderColor: (theme) =>
+                      theme.palette.mode === "light"
+                        ? "rgba(15, 23, 42, 0.14)"
+                        : "rgba(255,255,255,0.12)",
+                  }}
+                >
+                  <CardContent>
+                    <Typography
+                      variant="h4"
+                      component="p"
+                      fontWeight={800}
+                      color="primary"
+                      sx={{ fontSize: { xs: "1.4rem", sm: "1.75rem" } }}
+                    >
+                      {stat.value}
+                    </Typography>
+                    <Typography variant="subtitle2" fontWeight={700} mt={1}>
+                      {stat.label}
+                    </Typography>
+                    <Typography
+                      variant="caption"
+                      color="text.secondary"
+                      display="block"
+                      mt={0.5}
+                    >
+                      {stat.detail}
+                    </Typography>
+                  </CardContent>
+                </Card>
+              </AnimatedFadeIn>
+            </Grid2>
+          ))}
+        </Grid2>
+
+        <Grid2 container spacing={2.5} mb={5}>
+          {WRAP_MILESTONES.map((milestone) => (
+            <Grid2 xs={12} sm={6} md={4} key={milestone.date}>
+              <AnimatedFadeIn component="div" sx={{ height: "100%" }}>
+                <Card
+                  variant="outlined"
+                  sx={{
+                    height: "100%",
+                    borderColor: (theme) =>
+                      theme.palette.mode === "light"
+                        ? "rgba(15, 23, 42, 0.12)"
+                        : "rgba(255,255,255,0.1)",
+                    backgroundColor: (theme) =>
+                      theme.palette.mode === "light"
+                        ? "rgba(15, 23, 42, 0.02)"
+                        : "rgba(255,255,255,0.03)",
+                  }}
+                >
+                  <CardContent>
+                    <Typography
+                      variant="overline"
+                      color="primary"
+                      fontWeight={700}
+                      display="block"
+                    >
+                      {milestone.date}
+                    </Typography>
+                    <Typography
+                      variant="h6"
+                      component="p"
+                      fontWeight={700}
+                      mt={0.5}
+                    >
+                      {milestone.stat}
+                    </Typography>
+                    <Typography variant="body2" fontWeight={600} mt={0.5}>
+                      {milestone.label}
+                    </Typography>
+                    <Typography
+                      variant="caption"
+                      color="text.secondary"
+                      display="block"
+                      mt={0.5}
+                    >
+                      {milestone.detail}
+                    </Typography>
+                  </CardContent>
+                </Card>
+              </AnimatedFadeIn>
+            </Grid2>
+          ))}
+        </Grid2>
+
+        <Grid2 container spacing={3} mb={5}>
+          {WRAP_SNAPSHOT_HIGHLIGHTS.map((item) => (
+            <Grid2 xs={12} md={4} key={item.title}>
+              <AnimatedFadeIn component="div" sx={{ height: "100%" }}>
+                <Card sx={{ height: "100%", p: 1 }}>
+                  <CardContent>
+                    <Typography
+                      variant="overline"
+                      color="primary"
+                      fontWeight={700}
+                      display="block"
+                    >
+                      {item.eyebrow}
+                    </Typography>
+                    <Typography variant="h6" component="h3" mt={0.5} mb={1.5}>
+                      {item.title}
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary" lineHeight={1.7}>
+                      {item.body}
+                    </Typography>
+                  </CardContent>
+                </Card>
+              </AnimatedFadeIn>
+            </Grid2>
+          ))}
+        </Grid2>
+
+        <AnimatedFadeIn component="div">
+          <Card variant="outlined" sx={{ p: { xs: 1, sm: 2 } }}>
+            <CardContent>
+              <Typography variant="h6" component="h3" mb={1}>
+                Preserved On-Chain Contracts
+              </Typography>
+              <Typography variant="body2" color="text.secondary" mb={3}>
+                These contracts remain permanently on Ethereum. Already-wrapped
+                Fame Lady Society NFTs continue to live on the community
+                contract.
+              </Typography>
+              <Grid2 container spacing={2}>
+                {WRAP_CONTRACTS.map((contract) => (
+                  <Grid2 xs={12} sm={6} key={contract.address}>
+                    <Box
+                      component="div"
+                      sx={{
+                        p: 2,
+                        borderRadius: 1.5,
+                        border: "1px solid",
+                        borderColor: "divider",
+                      }}
+                    >
+                      <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        fontWeight={600}
+                        display="block"
+                        mb={0.5}
+                      >
+                        {contract.label}
+                      </Typography>
+                      <WrappedLink
+                        href={`https://etherscan.io/address/${contract.address}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        sx={{
+                          fontFamily: "monospace",
+                          fontSize: "0.75rem",
+                          wordBreak: "break-all",
+                        }}
+                      >
+                        {contract.address}
+                      </WrappedLink>
+                    </Box>
+                  </Grid2>
+                ))}
+              </Grid2>
+            </CardContent>
+          </Card>
+        </AnimatedFadeIn>
       </Section>
 
       <Divider sx={{ mb: 8 }} />
