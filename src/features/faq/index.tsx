@@ -163,8 +163,8 @@ export const FAQ: FC = () => {
             mx="auto"
             lineHeight={1.7}
           >
-            Everything you need to know about Fame Lady Society, wrapping, $FAME
-            tokens, community history, and legacy FAMEus recovery.
+            Everything you need to know about Fame Lady Society, the closed
+            wrap, $FAME tokens, community history, and legacy FAMEus recovery.
           </Typography>
         </Box>
       </AnimatedFadeIn>
@@ -183,7 +183,7 @@ export const FAQ: FC = () => {
         >
           {[
             { label: "About FLS", href: "#about" },
-            { label: "Wrapping", href: "#wrapping" },
+            { label: "The Wrap (Closed)", href: "#wrapping" },
             { label: "$FAME Token", href: "#fame" },
             { label: "FAMEus Recovery", href: "#fameus-recovery" },
           ].map((item) => (
@@ -331,56 +331,75 @@ export const FAQ: FC = () => {
 
       {/* Wrapping */}
       <Box component="div" id="wrapping">
-        <Section title="Wrapping Your NFT" icon="🔄" delay={200}>
+        <Section title="The Wrap (Closed)" icon="🔒" delay={200}>
           <QA
-            question="What is wrapping?"
+            question="Is wrapping still open?"
+            defaultExpanded
             answer={
               <>
                 <Typography color="text.secondary" lineHeight={1.8} mb={2}>
-                  Wrapping is the process of exchanging your original Fame Lady
-                  Squad NFT for a Fame Lady Society NFT. When you wrap, your
-                  original NFT is deposited into the Fame Lady Society smart
-                  contract, and you receive a new Society NFT with the{" "}
-                  <strong>same artwork and token ID</strong>.
+                  <strong>No. Wrapping is closed.</strong> Fame Lady Society
+                  ended support for wrapping Fame Lady Squad NFTs on January 1,
+                  2027. The wrap fee is set to <strong>69 ETH</strong> to
+                  effectively close the wrap, and both the wrap page and the
+                  Save a Lady page have been removed from this site.
                 </Typography>
                 <Typography color="text.secondary" lineHeight={1.8}>
-                  Think of it as upgrading your NFT to a modern, gas-efficient
-                  contract while preserving everything that makes your Fame Lady
-                  unique.
+                  Going forward, this site is simply Fame Lady Society. We keep
+                  the history of the original Fame Lady Squad collection and the
+                  wrap on our{" "}
+                  <WrappedLink href="/lore" sx={{ color: "primary.main" }}>
+                    Lore page
+                  </WrappedLink>
+                  .
                 </Typography>
               </>
             }
           />
           <QA
-            question="Why should I wrap my Fame Lady Squad NFT?"
+            question="What was wrapping?"
             answer={
               <>
                 <Typography color="text.secondary" lineHeight={1.8} mb={2}>
-                  Wrapping offers several important benefits:
+                  Wrapping was the historical process of exchanging an original
+                  Fame Lady Squad NFT for a Fame Lady Society NFT. When holders
+                  wrapped, their original NFT was deposited into the Fame Lady
+                  Society smart contract and they received a Society NFT with
+                  the <strong>same artwork and token ID</strong>.
+                </Typography>
+                <Typography color="text.secondary" lineHeight={1.8}>
+                  It moved holders onto a modern, community-controlled contract
+                  while preserving everything that made each Fame Lady unique.
+                </Typography>
+              </>
+            }
+          />
+          <QA
+            question="Why did Fame Lady Society create the wrap?"
+            answer={
+              <>
+                <Typography color="text.secondary" lineHeight={1.8} mb={2}>
+                  After the original contract stewardship became stalemated,
+                  wrapping was introduced to give holders a community-controlled
+                  path forward:
                 </Typography>
                 <Box component="ul" sx={{ pl: 3, color: "text.secondary" }}>
                   <li>
                     <Typography lineHeight={1.8}>
                       <strong>Gas-efficient transfers:</strong> The modern Fame
-                      Lady Society contract is optimized for lower gas fees
+                      Lady Society contract was optimized for lower gas fees
                     </Typography>
                   </li>
                   <li>
                     <Typography lineHeight={1.8}>
-                      <strong>Community royalties:</strong> Trading fees support
-                      the Fame Lady Society treasury
+                      <strong>Community royalties:</strong> Trading fees were
+                      directed to the Fame Lady Society treasury
                     </Typography>
                   </li>
                   <li>
                     <Typography lineHeight={1.8}>
-                      <strong>Active community:</strong> The original Fame Lady
-                      Squad contract is inactive; wrapping keeps you connected
-                    </Typography>
-                  </li>
-                  <li>
-                    <Typography lineHeight={1.8}>
-                      <strong>Community access:</strong> Stay connected to
-                      collector tools, events, and volunteer-led projects
+                      <strong>Community control:</strong> A multi-signature
+                      wallet established on behalf of the community
                     </Typography>
                   </li>
                 </Box>
@@ -388,32 +407,12 @@ export const FAQ: FC = () => {
             }
           />
           <QA
-            question="What happens to my NFT when I wrap it?"
-            answer="Your original Fame Lady Squad NFT is deposited into the Fame Lady Society smart contract and becomes immovable—it's safely held by the contract. You receive an equivalent Fame Lady Society NFT with the same token ID and artwork. You can then use your new Society NFT to participate in the community."
+            question="What happened to wrapped NFTs?"
+            answer="Original Fame Lady Squad NFTs that were wrapped remain held in the Fame Lady Society smart contract. Existing Fame Lady Society NFTs continue to live on the community contract and remain part of the collection."
           />
           <QA
-            question="Can I unwrap my Fame Lady Society NFT?"
-            answer="Yes! Wrapping is fully reversible. You can unwrap your Fame Lady Society NFT at any time to receive your original Fame Lady Squad NFT back. When you unwrap, you relinquish the Society NFT and the original is released from the contract to your wallet."
-          />
-          <QA
-            question="Can I send my wrapped NFT to a different wallet?"
-            answer="Yes! During the wrapping process, you have the option to send your new Fame Lady Society NFT to a different address than the one holding your original. This is perfect for moving to a hardware wallet like Ledger—you save gas by combining the wrap and transfer into one transaction."
-          />
-          <QA
-            question="How do I wrap my Fame Lady Squad NFT?"
-            answer={
-              <>
-                <Typography color="text.secondary" lineHeight={1.8}>
-                  Visit our{" "}
-                  <WrappedLink href="/wrap" sx={{ color: "primary.main" }}>
-                    Wrap page
-                  </WrappedLink>
-                  , connect your wallet containing your Fame Lady Squad NFT, and
-                  follow the guided process. You&apos;ll approve the contract to
-                  access your NFT, then confirm the wrap transaction.
-                </Typography>
-              </>
-            }
+            question="Is there a frontend for unwrapping?"
+            answer="No. We are no longer supporting the wrap or providing a frontend for unwrapping Fame Lady Society NFTs on this site. The smart contract remains on-chain, so anyone who wishes to interact with it directly can figure that out on their own."
           />
         </Section>
       </Box>

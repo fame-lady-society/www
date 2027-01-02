@@ -13,7 +13,6 @@ export function AppMain({
   isFaq,
   isCustomize,
   isHome,
-  isWrap,
   isFameSwap,
   activeFamePage,
   title,
@@ -39,7 +38,6 @@ export function AppMain({
         isFaq={isFaq}
         isCustomize={isCustomize}
         isHome={isHome}
-        isWrap={isWrap}
         isFame={isFame}
         isFameSwap={isFameSwap}
         activeFamePage={activeFamePage}

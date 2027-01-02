@@ -11,8 +11,6 @@ import PersonIcon from "@mui/icons-material/Person";
 import StorefrontIcon from "@mui/icons-material/Storefront";
 
 import { MenuItem } from "./MenuItem";
-import { NetworkMenuItem } from "./NetworkMenuItem";
-import { mainnet } from "viem/chains";
 import type { FameNavigationPage } from "../fameNavigation";
 
 export const SiteMenu: FC<{
@@ -20,7 +18,6 @@ export const SiteMenu: FC<{
   isFaq?: boolean;
   isCustomize?: boolean;
   isHome?: boolean;
-  isWrap?: boolean;
   isDao?: boolean;
   isLore?: boolean;
   isProfile?: boolean;
@@ -31,7 +28,6 @@ export const SiteMenu: FC<{
   isHome = false,
   isCustomize = false,
   isFaq = false,
-  isWrap = false,
   isDao = false,
   isLore = false,
   isProfile = false,
@@ -46,13 +42,6 @@ export const SiteMenu: FC<{
         disabled={isLore}
         icon={<AutoStoriesIcon />}
         text="Lore"
-      />
-      <NetworkMenuItem
-        path="/wrap"
-        defaultChainId={mainnet.id}
-        disabled={isWrap}
-        icon={<ExchangeIcon />}
-        text="Wrap"
       />
       <MenuItem
         href="/fame"

@@ -64,31 +64,16 @@ export const Empty: FC<{}> = ({}) => {
             <OpenSeaIcon />
           </WrappedLink>
           <Typography component="span" color="text.primary">
-            Go get a Fame Lady on{" "}
+            Browse Fame Lady Society on{" "}
             <WrappedLink href="https://opensea.io/collection/fameladysociety">
               OpenSea
-            </WrappedLink>{" "}
-            using the <WrappedLink href="/save-a-lady">save a lady</WrappedLink>{" "}
-            tool
+            </WrappedLink>
           </Typography>
         </Box>
-        <Box
-          component="div"
-          display="flex"
-          flexDirection="row"
-          alignItems="center"
-          justifyContent="center"
-          gap={2}
-        >
-          <Typography component="span" color="text.primary">
-            Have a Fame Lady?
-          </Typography>
-          <WrappedLink href="/wrap">
-            <Typography component="span" color="text.primary">
-              Wrap it
-            </Typography>
-          </WrappedLink>
-        </Box>
+        <Typography variant="body2" color="text.secondary" textAlign="center">
+          Wrapping Fame Lady Squad NFTs is closed (wrap fee set to 69 ETH). We
+          no longer provide wrap, Save a Lady, or unwrap frontends.
+        </Typography>
       </Box>
     </Grid2>
   );

@@ -290,12 +290,27 @@ export const LoreContent: FC = () => {
           </Typography>
         </TimelineItem>
 
+        <TimelineItem date="January 1, 2027" title="The Wrap Closes" highlight>
+          <Typography mb={2}>
+            After years of supporting the transition from Fame Lady Squad to
+            Fame Lady Society, the project officially ended support for the
+            wrap. The wrap fee was set to <strong>69 ETH</strong> to effectively
+            close new wraps, and the wrap, Save a Lady, and unwrap frontends
+            were retired.
+          </Typography>
+          <Typography>
+            The history of the original Squad and the wrap remains part of our
+            story, while the site moves forward focused purely on{" "}
+            <strong>Fame Lady Society</strong>.
+          </Typography>
+        </TimelineItem>
+
         <TimelineItem date="Present Day" title="The Society Continues">
           <Typography>
-            Today, Fame Lady Society stands as a testament to what community can
-            achieve. Sustained by volunteers, grounded in community ownership,
-            and committed to the original vision of women&apos;s empowerment in
-            Web3—done right this time, by the community itself.
+            Today, we are simply Fame Lady Society—a testament to what community
+            can achieve. Sustained by volunteers, grounded in community
+            ownership, and committed to the original vision of women&apos;s
+            empowerment in Web3—done right this time, by the community itself.
           </Typography>
         </TimelineItem>
       </Section>
@@ -399,14 +414,16 @@ export const LoreContent: FC = () => {
             <AnimatedFadeIn component="div">
               <Box component="div" textAlign="center" p={3}>
                 <Typography variant="h1" mb={2}>
-                  🔄
+                  🔒
                 </Typography>
                 <Typography variant="h5" mb={2}>
-                  Wrap to Society
+                  The Wrap (Closed)
                 </Typography>
                 <Typography color="text.secondary">
-                  Wrap your original FLS NFT to receive a Fame Lady Society NFT.
-                  The original is held in the contract; you can unwrap anytime.
+                  Historically allowed holders to wrap original Fame Lady Squad
+                  NFTs into Fame Lady Society NFTs. Wrapping is now closed with
+                  the fee set to 69 ETH, and wrap/unwrap frontends are no
+                  longer provided.
                 </Typography>
               </Box>
             </AnimatedFadeIn>
